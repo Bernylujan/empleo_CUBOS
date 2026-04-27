@@ -13,5 +13,7 @@ def empleo_total():
     cursor.execute(""" 
         SELECT * FROM empleo
     """)
-
-    return  cursor.fetchall()
+    
+    rows = cursor.fetchall()
+    
+    return  [dict(row) for row in rows]
